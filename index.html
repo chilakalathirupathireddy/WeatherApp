@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: #1f2933;
+            color: white;
+        }
+
+        .card {
+            background: #6c757d;
+            border-radius: 10px;
+            margin-top: 15px;
+            padding: 15px;
+        }
+
+        #todayForecast div {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white">
+
+    <div class="container mt-4">
+
+        <h1 class="text-center">Weather App</h1>
+
+        <!-- Search -->
+        <form class="row mt-3" onsubmit="getdata(event);">
+            <div class="col-10">
+                <input type="text" id="textbox" class="form-control" placeholder="Enter city name">
+            </div>
+            <div class="col-2">
+                <button type="submit" class="btn btn-primary w-100">search</button>
+            </div>
+        </form>
+
+        <!-- MAIN LAYOUT -->
+        <div class="row mt-4">
+
+            <!-- LEFT -->
+            <div class="col-md-8">
+
+                <!-- Current Weather -->
+                <div class="row" id="ref"></div>
+
+                <!-- Today Forecast -->
+                <div class="card">
+                    <h4>Today's Forecast</h4>
+                    <div class="d-flex justify-content-between" id="todayForecast"></div>
+                </div>
+
+                <!-- Air Conditions -->
+                <div class="card">
+                    <h4>Air Conditions</h4>
+                    <div class="row text-center">
+
+                        <div class="col">
+                            <i class="bi bi-thermometer-half fs-4"></i><br>
+                            Real Feel<br>
+                            <b id="realFeel"></b>
+                        </div>
+
+                        <div class="col">
+                            <i class="bi bi-wind fs-4"></i><br>
+                            Wind<br>
+                            <b id="wind"></b>
+                        </div>
+
+                        <div class="col">
+                            <i class="bi bi-droplet fs-4"></i><br>
+                            Humidity<br>
+                            <b id="humidity"></b>
+                        </div>
+
+                        <div class="col">
+                            <i class="bi bi-sun fs-4"></i><br>
+                            UV<br>
+                            <b id="uv"></b>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-md-4">
+
+                <div class="card">
+                    <h4>3-Day Forecast</h4>
+                    <div id="forecast"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Loader -->
+        <div id="loading" class="text-center mt-3" style="display:none;">
+            <div class="spinner-border text-light"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
